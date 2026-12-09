@@ -1,0 +1,45 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+
+# Build files
+dist/
+build/
+*.tsbuildinfo
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads and generated datasets
+backend/uploads/
+backend/uploads/**
+uploads/
+
+# Logs and temporary files
+*.log
+.cache/
+.pytest_cache/
+.coverage
+
+# IDE files
+.idea/
+.vscode/
+
+# Local scratch & helper scripts
+scratch/
+*.bak
+*.tmp
