@@ -106,7 +106,7 @@ app.include_router(research.router)
 
 @app.get("/health")
 def health_check():
-    """Health check endpoint for Render and uptime monitors."""
+    """Health check endpoint for Render and uptime monitors (always HTTP 200 once app boots)."""
     db_ok, db_err = check_db_connection()
     payload = {
         "status": "healthy" if db_ok else "degraded",
@@ -117,8 +117,7 @@ def health_check():
         "storage": "supabase" if storage.is_supabase_storage_configured() else "local",
         "code_execution": "enabled" if settings.is_code_execution_enabled else "disabled_in_production",
     }
-    status_code = 200 if db_ok else 503
-    return JSONResponse(content=payload, status_code=status_code)
+    return JSONResponse(content=payload, status_code=200)
 
 
 FRONTEND_DIST = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "dist"))

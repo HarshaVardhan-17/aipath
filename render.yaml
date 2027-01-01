@@ -1,12 +1,11 @@
-# Render Blueprint (Free Tier) — Backend Web Service Configuration
+# Render Blueprint (Free Tier) — Full-Stack AIPath Web Service Configuration
 services:
   - type: web
-    name: aipath-backend
+    name: aipath
     runtime: python
     plan: free
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    buildCommand: cd frontend && npm install && npm run build && cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: ENVIRONMENT
@@ -15,6 +14,8 @@ services:
         value: "false"
       - key: PYTHON_VERSION
         value: "3.12.7"
+      - key: NODE_VERSION
+        value: "22.12.0"
       - key: ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
@@ -27,9 +28,9 @@ services:
         value: aipath-uploads
       - key: ENABLE_SERVER_CODE_EXECUTION
         value: "false"
-      # Set these securely in Render Dashboard (never commit real values):
       - key: SECRET_KEY
-        sync: false
+        generateValue: true
+      # Set these securely in Render Dashboard if using external Supabase / Gemini:
       - key: DATABASE_URL
         sync: false
       - key: SUPABASE_URL
@@ -39,4 +40,4 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: ALLOWED_ORIGINS
-        sync: false
+        value: https://aipath.onrender.com
