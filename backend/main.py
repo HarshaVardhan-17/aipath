@@ -4,9 +4,10 @@ AIPath FastAPI Backend — Main Application Entry Point
 import logging
 import os
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
 from app.core.database import engine, Base, SessionLocal, check_db_connection
@@ -120,6 +121,44 @@ def health_check():
     return JSONResponse(content=payload, status_code=status_code)
 
 
-@app.get("/")
-def root():
-    return {"message": f"Welcome to {settings.APP_NAME} API. Visit /docs for documentation."}
+FRONTEND_DIST = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "frontend", "dist"))
+FRONTEND_INDEX = os.path.join(FRONTEND_DIST, "index.html")
+_API_OR_SYSTEM_EXACT = {"/health", "/docs", "/redoc", "/openapi.json"}
+
+
+if os.path.isfile(FRONTEND_INDEX):
+    assets_dir = os.path.join(FRONTEND_DIST, "assets")
+    if os.path.isdir(assets_dir):
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.middleware("http")
+    async def spa_navigation_fallback(request: Request, call_next):
+        """Serve React SPA index.html for browser HTML page navigations in unified Render deploys."""
+        path = request.url.path
+        if (
+            request.method == "GET"
+            and path not in _API_OR_SYSTEM_EXACT
+            and not path.startswith("/assets/")
+        ):
+            rel = path.lstrip("/")
+            if rel:
+                candidate = os.path.abspath(os.path.join(FRONTEND_DIST, rel))
+                if (
+                    os.path.commonpath([FRONTEND_DIST, candidate]) == FRONTEND_DIST
+                    and os.path.isfile(candidate)
+                ):
+                    return FileResponse(candidate)
+
+            accept = request.headers.get("accept", "").lower()
+            if path == "/" or "text/html" in accept:
+                return FileResponse(FRONTEND_INDEX)
+
+        return await call_next(request)
+
+    @app.get("/")
+    def root():
+        return FileResponse(FRONTEND_INDEX)
+else:
+    @app.get("/")
+    def root():
+        return {"message": f"Welcome to {settings.APP_NAME} API. Visit /docs for documentation."}
