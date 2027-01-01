@@ -1,0 +1,9 @@
+{
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "eslint.workingDirectories": [
+    "./frontend"
+  ],
+  "liveServer.settings.root": "/frontend/dist",
+  "liveServer.settings.donotShowInfoMsg": true,
+  "editor.formatOnSave": false
+}

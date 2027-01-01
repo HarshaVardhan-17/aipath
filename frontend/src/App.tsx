@@ -15,6 +15,7 @@ import { LearningPathPage } from './pages/LearningPath';
 import { CourseDetailPage } from './pages/CourseDetail';
 import { TutorPage } from './pages/Tutor';
 import { ExperimentsPage } from './pages/Experiments';
+import { TeachableMachinePage } from './pages/TeachableMachine';
 import { RoadmapPage } from './pages/Roadmap';
 import { ExplorePage } from './pages/Explore';
 import { ProfilePage } from './pages/Profile';
@@ -46,6 +47,7 @@ export default function App() {
         <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
         <Route path="/tutor" element={<ProtectedRoute><TutorPage /></ProtectedRoute>} />
         <Route path="/experiments" element={<ProtectedRoute><ExperimentsPage /></ProtectedRoute>} />
+        <Route path="/teachable-machine" element={<ProtectedRoute><TeachableMachinePage /></ProtectedRoute>} />
         <Route path="/roadmap" element={<ProtectedRoute><RoadmapPage /></ProtectedRoute>} />
         <Route path="/explore" element={<ProtectedRoute><ExplorePage /></ProtectedRoute>} />
         <Route path="/lab" element={<ProtectedRoute><CodingLabPage /></ProtectedRoute>} />

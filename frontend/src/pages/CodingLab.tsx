@@ -1,9 +1,12 @@
 /**
  * Coding Lab — Guided Python exercises with starter code and AI assistance.
  */
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { codeApi } from '../lib/api';
+
+const VSCODE_LOCAL_ROOT = 'vscode://file/c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath';
+const VSCODE_WEB_REPO = 'https://vscode.dev/github/HarshaVardhan-17/aipath';
 
 const EXERCISES = [
   {
@@ -170,6 +173,76 @@ export function CodingLabPage() {
   const [showHint, setShowHint] = useState(false);
   const [hintIndex, setHintIndex] = useState(0);
   const [categoryFilter, setCategoryFilter] = useState('All');
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = window.setTimeout(() => setToastMsg(null), 3200);
+  };
+
+  const downloadPythonScript = () => {
+    if (!selected) return;
+    const header = [
+      `# AIPath Coding Lab — ${selected.title}`,
+      `# Category: ${selected.category} | Difficulty: ${selected.difficulty}`,
+      `# Task: ${selected.description}`,
+      '',
+    ].join('\n');
+    const blob = new Blob([`${header}${code}\n`], { type: 'text/x-python;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${selected.id}.py`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Downloaded ${selected.id}.py — open it in VS Code!`);
+  };
+
+  const copyAsVsCodePrompt = async () => {
+    if (!selected) return;
+    const promptText = [
+      `# VS Code Vibe-Coding Exercise: ${selected.title}`,
+      `Category: ${selected.category} (${selected.difficulty})`,
+      '',
+      '## Objective',
+      selected.description,
+      '',
+      '## Expected Output',
+      selected.expected,
+      '',
+      '## Current Python Code',
+      '```python',
+      code,
+      '```',
+      '',
+      '## Request',
+      'Explain any bugs or gaps, complete the solution cleanly, and add a small assert-based test.',
+    ].join('\n');
+
+    try {
+      await navigator.clipboard.writeText(promptText);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = promptText;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast('Prompt copied! Paste in VS Code.');
+  };
 
   const categories = ['All', ...Array.from(new Set(EXERCISES.map(e => e.category)))];
 
@@ -316,7 +389,7 @@ export function CodingLabPage() {
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-5)' }}>
+                <div style={{ display: 'flex', gap: 'var(--space-3)', marginTop: 'var(--space-5)', flexWrap: 'wrap', alignItems: 'center' }}>
                   <button
                     onClick={runCode}
                     disabled={running}
@@ -336,7 +409,57 @@ export function CodingLabPage() {
                     💡 Hint ({hintIndex + 1}/{selected.hints.length})
                   </button>
                   <Link to="/tutor" className="btn btn-ghost btn-md">🤖 Ask Tutor</Link>
+                  <button
+                    type="button"
+                    onClick={downloadPythonScript}
+                    className="btn btn-secondary btn-md"
+                    title={`Export ${selected.id}.py to edit and debug in VS Code`}
+                  >
+                    ⬇️ Export .py
+                  </button>
+                  <button
+                    type="button"
+                    onClick={copyAsVsCodePrompt}
+                    className="btn btn-secondary btn-md"
+                    title="Copy this exercise, expected output, and code as a VS Code Copilot/AI prompt"
+                  >
+                    📋 Copy VS Code Prompt
+                  </button>
+                  <a
+                    href={VSCODE_LOCAL_ROOT}
+                    className="btn btn-ghost btn-md"
+                    title="Open the local AIPath workspace in VS Code Desktop"
+                  >
+                    📂 Open in VS Code
+                  </a>
+                  <a
+                    href={VSCODE_WEB_REPO}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ghost btn-md"
+                    title="Open repository in VS Code for the Web (vscode.dev)"
+                  >
+                    🌐 VS Code Web
+                  </a>
                 </div>
+                {toastMsg && (
+                  <div
+                    role="status"
+                    style={{
+                      marginTop: 'var(--space-3)',
+                      padding: '6px 12px',
+                      borderRadius: 'var(--radius-md)',
+                      background: 'var(--surface)',
+                      border: '1px solid var(--border)',
+                      color: 'var(--text)',
+                      fontSize: 'var(--text-xs)',
+                      fontWeight: 600,
+                      display: 'inline-block',
+                    }}
+                  >
+                    ✅ {toastMsg}
+                  </div>
+                )}
 
                 {showHint && (
                   <div className="alert alert-info" style={{ marginTop: 'var(--space-4)', animation: 'fadeIn 0.2s ease' }}>

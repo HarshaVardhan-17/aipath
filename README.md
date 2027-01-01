@@ -113,6 +113,24 @@ cd backend
 python -m unittest tests.test_aipath -v
 ```
 
+### 4. VS Code IDE & Workspace Setup
+Open [`aipath.code-workspace`](aipath.code-workspace) or open the root `aipath/` folder directly in VS Code (`File → Open Folder...`).
+- **Workspace Tasks (`.vscode/tasks.json`):**
+  - `AIPath: Start Full Stack` (default build task: `Ctrl+Shift+B`) — runs FastAPI backend (`8000`) and Vite frontend (`5173`) together in dedicated terminal panels.
+  - `AIPath: Build Frontend` (`npm run build` with `$tsc` matcher) and `AIPath: Run Backend Unit Tests` (default test task).
+- **One-Click Debugging (`.vscode/launch.json` — `F5`):**
+  - `Full Stack: FastAPI + Chrome` — launches Python `debugpy` on `uvicorn main:app` alongside Chrome DevTools attached to `http://localhost:5173`.
+  - `Debug Backend Unit Tests` — steps through `unittest tests.test_aipath`.
+- **In-App VS Code Integration:**
+  - **Experiments Tab (`Open in VS Code & Vibe Coding` bar):** Open local folder (`vscode://file/...`), clone repo in VS Code Desktop, launch `vscode.dev`, or copy the active model/schema/steps as a structured vibe-coding prompt.
+  - **Coding Lab Tab:** Export any exercise as a standalone `.py` script (`Export .py`), copy the exercise + starter code as a VS Code prompt, or launch VS Code Desktop / Web directly.
+- **Recommended Extensions (`.vscode/extensions.json`):**
+  - **Live Server** (`ritwickdey.liveserver`) — preview static HTML files or the built `frontend/dist` bundle directly from VS Code.
+  - **ESLint** (`dbaeumer.vscode-eslint`) — lint diagnostics scoped to `frontend/`.
+  - **TypeScript Nightly / Support** (`ms-vscode.vscode-typescript-next`) — uses the workspace TypeScript SDK in `frontend/node_modules/typescript/lib`.
+  - **Python & Pylance** (`ms-python.python`, `ms-python.vscode-pylance`) — FastAPI backend IntelliSense and unit test discovery.
+- **Note:** During active React/Vite development, run `npm run dev` in `frontend/` (`http://localhost:5173`) alongside `uvicorn main:app --reload` in `backend/` (`http://localhost:8000`) for hot module replacement and API proxying. Live Server (`ritwickdey.liveserver`) is configured in `.vscode/settings.json` to serve `frontend/dist` after running `npm run build`.
+
 ---
 
 ## 🎨 Design System: "The Learning Atelier"
@@ -138,6 +156,5 @@ Detailed engineering and research specifications are located in [`docs/`](file:/
 - [`USER_GUIDE.md`](file:///c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath/docs/USER_GUIDE.md)
 - [`SECURITY.md`](file:///c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath/docs/SECURITY.md)
 - [`TESTING_REPORT.md`](file:///c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath/docs/TESTING_REPORT.md)
-- [`RESEARCH_METHODOLOGY.md`](docs/RESEARCH_METHODOLOGY.md)
-- [`DEVELOPMENT_PROGRESS.md`](docs/DEVELOPMENT_PROGRESS.md)
-- [`DEPLOYMENT_GUIDE.md`](docs/DEPLOYMENT_GUIDE.md) — **Free-Tier Cloud Deployment (Cloudflare Pages + Render + Supabase)**
+- [`RESEARCH_METHODOLOGY.md`](file:///c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath/docs/RESEARCH_METHODOLOGY.md)
+- [`DEVELOPMENT_PROGRESS.md`](file:///c:/Users/HP/OneDrive/Documents/internships/New%20folder/aipath/docs/DEVELOPMENT_PROGRESS.md)

@@ -34,12 +34,12 @@ uploads/
 .cache/
 .pytest_cache/
 .coverage
+scratch/
 
 # IDE files
 .idea/
-.vscode/
-
-# Local scratch & helper scripts
-scratch/
-*.bak
-*.tmp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json

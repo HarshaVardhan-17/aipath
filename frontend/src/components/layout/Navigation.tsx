@@ -91,6 +91,18 @@ export function Navigation() {
               </NavLink>
             </li>
             <li>
+              <NavLink
+                to="/teachable-machine"
+                state={{ openedExternal: true }}
+                onClick={() => {
+                  window.open('https://teachablemachine.withgoogle.com/train', '_blank', 'noopener,noreferrer');
+                }}
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+              >
+                <span>🎛️</span> Google Teachable Machine
+              </NavLink>
+            </li>
+            <li>
               <NavLink to="/roadmap" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 <span>🗺️</span> Roadmap
               </NavLink>

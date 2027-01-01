@@ -1,0 +1,34 @@
+{
+  "folders": [
+    {
+      "name": "AIPath Root",
+      "path": "."
+    },
+    {
+      "name": "Frontend (React + Vite)",
+      "path": "frontend"
+    },
+    {
+      "name": "Backend (FastAPI + Python)",
+      "path": "backend"
+    }
+  ],
+  "settings": {
+    "typescript.tsdk": "frontend/node_modules/typescript/lib",
+    "eslint.workingDirectories": ["frontend"],
+    "python.defaultInterpreterPath": "python",
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/node_modules": false
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ritwickdey.liveserver",
+      "dbaeumer.vscode-eslint",
+      "ms-vscode.vscode-typescript-next",
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  }
+}
